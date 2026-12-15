@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco minutos</title>
+<meta name="description" content="Freihändiger Spanisch-Sprechtrainer: fünf Minuten am Tag, nur Sprechen, mit Claude als Coach.">
+<meta name="theme-color" content="#ffc400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1412);--ink:light-dark(#1b1410,#fbefe0);--mute:light-dark(#6b5d52,#b9a898);
+--sun:light-dark(#ffc400,#f2b400);--sunInk:#1b1410;--red:light-dark(#d21f1b,#ff5a4a);--blue:light-dark(#1d4e9e,#8db1ff);
+--card:light-dark(#ffffff,#241c18);--line:light-dark(#eadfd2,#3a2f29);--ok:light-dark(#127a3c,#5fd38d);--soft:light-dark(#fff3cc,#2e2418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--sun);color:var(--sunInk);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,#1d4e9e 0 14px,#fff 14px 28px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#1b1410;color:#ffc400;border-radius:99px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.sub{margin:6px 0 4px;font-size:17px;max-width:62ch}
+main{padding-bottom:40px}
+.home{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}}
+.ringBox{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto}
+.ringBox svg{width:100%;height:100%;display:block}
+.ringTxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringTxt b{font-size:clamp(44px,9vw,68px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.ringTxt span{color:var(--mute)}
+.go{display:block;width:100%;background:var(--red);color:#fff;border:0;border-radius:16px;padding:14px 20px;font-size:19px;font-weight:800;min-height:56px}
+.go:hover:not(:disabled){filter:brightness(1.07)}
+.go.alt{background:var(--blue);color:#fff}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+.startBox{display:grid;gap:10px;margin-top:18px}
+h2{font-size:22px;margin:26px 0 10px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.mine{display:grid;gap:8px}
+.topic{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}
+.topic.on{border-color:var(--blue)}
+.topic input[type=checkbox]{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}
+.topic b{display:block;font-size:17px}
+.topic p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.topic .del{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px;font-size:22px;line-height:1;margin:-10px -10px 0 0}
+.meter{display:flex;gap:3px;margin-top:6px}.meter i{width:18px;height:6px;border-radius:3px;background:var(--line)}.meter i.f{background:var(--red)}
+.add{display:grid;gap:8px;margin-top:10px;grid-template-columns:minmax(0,1fr) auto}
+.add textarea{grid-column:1/-1}
+input[type=text],input[type=password],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:48px}
+.settings{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.settings label{display:flex;gap:8px;align-items:center;font-weight:600}
+.settings select{width:auto;min-height:44px;padding:8px 10px}
+.settings input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.track{height:12px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.bar small{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mute);max-width:420px}
+.week div{aspect-ratio:1;border-radius:10px;background:var(--line);display:grid;place-items:center;font-weight:800;color:var(--ink);font-size:15px;max-width:52px;margin:0 auto;width:100%}
+.week div.full{background:var(--red);color:#fff}.week div.part{background:var(--sun);color:#1b1410}
+.note{font-size:13px;color:var(--mute)}
+/* session */
+.sess{max-width:680px;margin:0 auto}
+.sHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini{width:56px;height:56px;flex:none;position:relative}
+.mini svg{width:100%;height:100%}
+.mini b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.sHead .grow{flex:1}
+.score{font-weight:800;font-size:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);margin-top:16px}
+.kind{color:var(--mute);font-size:15px;margin:0 0 8px}
+.prompt{font-size:clamp(26px,5.5vw,38px);font-weight:800;line-height:1.12;margin:0 0 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.say{border:0;background:var(--soft);color:var(--ink);border-radius:12px;width:44px;height:44px;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.say svg{width:22px;height:22px;fill:currentColor}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:56px;font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center}
+.opt kbd{font:13px Archivo;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));opacity:1}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg));opacity:1}
+.big input[type=text],#ans{font-size:20px;padding:14px 16px}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.acc button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:10px;font-size:18px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.answer{border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
+.tile{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-size:18px;font-weight:600}
+.answer .tile{background:var(--soft)}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:17px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.fb.bad{background:color-mix(in srgb,var(--red) 13%,var(--bg))}
+.fb b{display:block;font-size:19px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:stretch}
+.row .go{flex:1 1 12em;width:auto}
+.hint{color:var(--mute);font-size:14px;margin-top:10px}
+/* coach */
+.tag{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:3px 12px;font-weight:600;font-size:14px}
+.explain{background:var(--soft);border-radius:14px;padding:12px 16px;margin:12px 0 16px;font-size:17px}
+.explain .ex{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:700;flex-wrap:wrap}
+.task{font-size:clamp(22px,4.6vw,30px);font-weight:800;line-height:1.2;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.taskDe{color:var(--mute);margin:4px 0 0}
+.corr{display:grid;gap:4px}
+.corr s{color:var(--mute)}
+.corr .better{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.talk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:18px;align-items:stretch}
+.mic{width:64px;min-height:64px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;align-self:center}
+.mic svg{width:28px;height:28px;fill:currentColor}
+.mic.on{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.mic.on{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 35%,transparent)}}
+#reply{font-size:18px;min-height:64px}
+.think{display:flex;gap:10px;align-items:center;color:var(--mute);margin-top:14px}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:4px}
+@media(prefers-reduced-motion:no-preference){.dots i{animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes bl{50%{opacity:.2}}}
+.mic{width:100%;min-height:120px;border-radius:24px;border:0;background:var(--red);color:#fff;display:flex;gap:14px;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-top:18px}
+.mic svg{width:40px;height:40px;fill:currentColor;flex:none}
+.mic.on{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.mic.on{animation:pu 1.2s infinite}@keyframes pu{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--red) 30%,transparent)}}}
+.heard{min-height:1.6em;font-size:20px;margin:12px 0 0}
+.heard:empty::before{content:attr(data-ph);color:var(--mute)}
+/* summary */
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.bigs div{background:var(--soft);border-radius:16px;padding:14px;text-align:center}
+.bigs b{display:block;font-size:clamp(28px,6vw,40px);line-height:1.1}
+.bigs span{color:var(--mute);font-size:14px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.list li{display:grid;gap:2px;border-bottom:1px solid var(--line);padding:10px 0}
+.list li s{color:var(--mute)}
+.list li small{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+.mic{width:100%;min-height:120px;border-radius:24px;border:0;background:var(--red);color:#fff;display:flex;gap:14px;align-items:center;justify-content:center;font-size:21px;font-weight:800;margin-top:18px;padding:12px}
+.mic svg{width:40px;height:40px;fill:currentColor;flex:none}
+.mic.on{background:var(--ink);color:var(--bg)}
+.mic.quiet{background:var(--line);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.mic.on{animation:pu 1.2s infinite}@keyframes pu{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--red) 30%,transparent)}}}
+.heard{min-height:1.6em;font-size:20px;margin:12px 0 0}
+.setup{margin:0 0 24px;border-color:var(--red)}
+.setup a{color:var(--blue);font-weight:600}
+details.opts2{margin-top:20px}details.opts2 summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+.settings label{flex-wrap:wrap}.settings input[type=range]{width:140px;accent-color:var(--blue)}
+</style>
+
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <h1>Cinco minutos</h1>
+   <div class="stats"><span class="pill" id="streak">0 Tage Serie</span><span class="pill" id="known">0 Antworten</span></div>
+  </div>
+  <p class="sub">Cinco minutos al día, solo hablando. Tu coach explica, pregunta, escucha y corrige – todo en español.</p>
+ </div>
+</header>
+
+<main class="band">
+ <section id="vHome" class="wrap">
+  <div class="card setup" id="setup" hidden>
+   <h2 style="margin-top:0">Einmalig einrichten</h2>
+   <p>Die App spricht direkt mit Claude. Dafür brauchst du einen eigenen API-Schlüssel von <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> (Konto anlegen, etwas Guthaben aufladen, „Create Key“). Der Schlüssel bleibt nur auf diesem Gerät gespeichert.</p>
+   <form id="keyForm" class="row"><input type="password" id="keyIn" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" style="flex:1 1 14em"><button class="go" style="flex:0 1 10em">Speichern</button></form>
+   <p class="hint" id="keyMsg"></p>
+  </div>
+  <div class="home">
+   <div>
+    <div class="ringBox">
+     <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="86" fill="none" stroke="var(--line)" stroke-width="18"/>
+      <circle id="todayArc" cx="100" cy="100" r="86" fill="none" stroke="var(--red)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
+     </svg>
+     <div class="ringTxt"><b id="todayMin">0:00</b><span>von 5:00 heute</span></div>
+    </div>
+    <div class="startBox">
+     <button class="go" id="startCoach">¡Empezamos!</button>
+     <p class="note" id="coachNote">Freihändig: Der Coach spricht, danach hört das Mikrofon von selbst zu. Nach einer kurzen Pause geht es weiter. Sag „no sé“, „ayuda“, „repite“ oder „otra pregunta“, wenn du Hilfe brauchst.</p>
+    </div>
+    <h2>Letzte 7 Tage</h2>
+    <div class="week" id="week"></div>
+   </div>
+   <div>
+    <h2 style="margin-top:0">Meine Themen</h2>
+    <div class="mine" id="mine"></div>
+    <form class="add" id="addForm">
+     <input type="text" id="newName" placeholder="Neues Thema, z. B. estar a punto de + Infinitiv" autocomplete="off">
+     <button class="ghost" style="background:var(--card)">Hinzufügen</button>
+     <textarea id="newDesc" rows="2" placeholder="Optional: was genau willst du üben?"></textarea>
+    </form>
+    <details class="opts2">
+     <summary>Einstellungen</summary>
+     <div class="settings">
+      <label for="level">Niveau <select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+      <label for="model">Modell <select id="model">
+       <option value="claude-opus-5-5">Claude Opus 5.5 (beste Qualität)</option>
+       <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+       <option value="claude-haiku-5-5">Claude Haiku 5.5 (am schnellsten, am günstigsten)</option></select></label>
+      <label for="voice">Stimme <select id="voice"></select></label>
+      <label for="rate">Tempo <input type="range" id="rate" min="0.6" max="1.2" step="0.05"></label>
+      <button class="ghost" id="testVoice" type="button">Stimme testen</button>
+      <button class="ghost" id="changeKey" type="button">API-Schlüssel ändern</button>
+     </div>
+    </details>
+   </div>
+  </div>
+ </section>
+
+ <section id="vSess" class="sess" hidden>
+  <div class="sHead">
+   <div class="mini"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="miniArc" cx="28" cy="28" r="23" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><b id="clock">5:00</b></div>
+   <div class="grow"><div class="score" id="score">¡Vamos!</div><div class="note" id="qcount"></div></div>
+   <button class="ghost" id="pause">Pausa</button>
+   <button class="ghost" id="quit">Terminar</button>
+  </div>
+  <div id="stage"></div>
+ </section>
+
+ <section id="vDone" class="sess" hidden>
+  <h2 style="font-size:clamp(28px,5vw,40px);margin-top:0" id="doneTitle">¡Muy bien!</h2>
+  <div class="bigs" id="doneBig"></div>
+  <h2>Tus frases, mejoradas</h2>
+  <ul class="list" id="doneList"></ul>
+  <div class="row"><button class="go" id="again">Otros 5 minutos</button><button class="ghost" id="home">Zur Übersicht</button></div>
+ </section>
+</main>
+
+<script type="module">
+import Anthropic from 'https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.14.0/+esm';
+
+const LEN=300;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const shuf=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿¡?!.,;:]/g,'').replace(/\s+/g,' ').trim();
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const show=v=>['vHome','vSess','vDone'].forEach(x=>$(x).hidden=x!==v);
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+/* topics the person asked for */
+const MINE0=[
+ {id:'si-real',name:'Si-Sätze: real',desc:'Si + Präsens, dann Präsens/Futur/Imperativ: „Si tengo tiempo, te llamo.“'},
+ {id:'si-irreal',name:'Si-Sätze: irreal (Gegenwart)',desc:'Si + Subjuntivo imperfecto, dann Condicional: „Si yo estuviera en tu lugar, lo haría.“'},
+ {id:'si-pasado',name:'Si-Sätze: irreal (Vergangenheit)',desc:'Si + Pluscuamperfecto de subjuntivo, dann Condicional compuesto: „Si hubiera sabido, habría venido.“'},
+ {id:'llevar',name:'Llevar + Gerundium',desc:'Sätze wie „Llevo dos años estudiando español“: wie lange man etwas schon macht.'},
+ {id:'seguir',name:'Seguir + Gerundium',desc:'Sätze wie „Sigo estudiando“: etwas immer noch / weiterhin tun.'},
+ {id:'acabar',name:'Acabar de + Infinitiv',desc:'Sätze wie „Acabo de llegar“: etwas gerade eben getan haben.'},
+ {id:'peri',name:'Weitere Verbalperiphrasen',desc:'volver a, dejar de, soler, ponerse a, estar a punto de + Infinitiv.'}
+].map(t=>({...t,n:0,ok:0,notes:[]}));
+
+let st={days:{},mine:MINE0,sel:MINE0.map(t=>t.id),level:'A2',model:'claude-opus-5-5',voice:'',rate:.9,key:''};
+try{const j=JSON.parse(localStorage.getItem('cinco-v1'));if(j&&typeof j==='object')st=Object.assign(st,j)}catch(e){}
+const save=()=>{try{localStorage.setItem('cinco-v1',JSON.stringify(st))}catch(e){}};
+let S2=null,tick=null;
+
+/* ---------- voice out: the phone's Spanish voice ---------- */
+const synth=window.speechSynthesis;
+let VOICES=[];
+function loadVoices(){
+ try{VOICES=synth.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>(b.lang==='es-ES')-(a.lang==='es-ES')||(/google/i.test(b.name))-(/google/i.test(a.name)))}catch(e){VOICES=[]}
+ const sel=$('voice');sel.innerHTML=VOICES.length?VOICES.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option value="">Standard (es-ES)</option>';
+ if(st.voice&&VOICES.some(v=>v.voiceURI===st.voice))sel.value=st.voice;
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+const chunks=lines=>lines.map(String).filter(t=>t.trim()).flatMap(t=>t.match(/[^.!?¿¡]*[¿¡]?[^.!?]*[.!?]+|\S[^.!?]*$/g)||[t]).map(s=>s.trim()).filter(Boolean);
+let speakGen=0;
+function speak(lines){
+ if(typeof lines==='string')lines=[lines];
+ const parts=chunks(lines);const gen=++speakGen;
+ if(!synth||!parts.length)return Promise.resolve();
+ synth.cancel();
+ const v=VOICES.find(x=>x.voiceURI===st.voice)||VOICES[0];
+ return new Promise(res=>{
+  let i=0;
+  const next=()=>{if(gen!==speakGen)return res();if(i>=parts.length)return res();
+   const u=new SpeechSynthesisUtterance(parts[i++]);u.lang=v?.lang||'es-ES';if(v)u.voice=v;u.rate=st.rate;
+   let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);next()};
+   u.onend=fin;u.onerror=fin;const t=setTimeout(fin,u.text.length*140+4000);
+   synth.speak(u)};
+  next()});
+}
+const stopSpeak=()=>{speakGen++;try{synth?.cancel()}catch(e){}};
+
+/* ---------- voice in: Chrome speech recognition ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null;
+function listen(){
+ const S=S2;if(!S||S.done||S.paused)return;
+ if(!SR){S.phase='nosr';return drawCoach()}
+ stopSpeak();try{rec?.abort()}catch(e){}
+ const r=new SR();rec=r;r.lang='es-ES';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ let fin='',err='';S.heard='';
+ r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript+' ';else tmp+=x[0].transcript}
+  S.heard=(fin+tmp).trim();const h=$('heard');if(h)h.textContent=S.heard};
+ r.onerror=e=>{err=e.error};
+ r.onend=()=>{if(rec!==r||S2!==S||S.phase!=='listening')return;rec=null;
+  const v=(fin.trim()||S.heard).trim();
+  if(v){S.misses=0;return coachTurn(v)}
+  if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'){S.phase='tap';S.tapMsg='Mikrofon nicht erlaubt. Bitte in Chrome für diese Seite erlauben und hier tippen.';return drawCoach()}
+  S.misses=(S.misses||0)+1;
+  if(S.misses<3&&!S.paused)return listen();
+  S.phase='tap';S.tapMsg='No te he oído. Toca y habla.';drawCoach()};
+ try{r.start();S.phase='listening';drawCoach()}catch(e){S.phase='tap';S.tapMsg='Toca y habla.';drawCoach()}
+}
+const stopListen=()=>{const r=rec;rec=null;try{r?.abort()}catch(e){}};
+
+/* keep the screen on during a session */
+let lock=null;
+const keepAwake=async on=>{try{if(on&&'wakeLock' in navigator&&!lock)lock=await navigator.wakeLock.request('screen');if(!on&&lock){await lock.release();lock=null}}catch(e){lock=null}};
+
+/* ---------- Claude ---------- */
+const SCHEMA={type:'object',additionalProperties:false,required:['feedback','explain','example','task','note'],properties:{
+ feedback:{type:'object',additionalProperties:false,required:['given','correct','better','why'],properties:{
+  given:{type:'boolean',description:'true solo si se evalúa una respuesta del alumno en este turno'},
+  correct:{type:'boolean'},better:{type:'string'},why:{type:'string'}}},
+ explain:{type:'string'},example:{type:'string'},task:{type:'string'},note:{type:'string'}}};
+function sys(tp,first,last){
+ return `Eres un profesor de español cálido y preciso en una práctica oral de cinco minutos. El alumno es germanohablante, nivel ${st.level}.
+Habla SOLO en español, nunca en alemán, con frases claras y sencillas adaptadas al nivel. Todo se lee en voz alta con una voz sintética: frases cortas, sin listas, sin símbolos, sin paréntesis, sin comillas, sin abreviaturas.
+Tema actual: ${tp.name}.${tp.desc?' Lo que el alumno quiere practicar (escrito en alemán): '+tp.desc:''}
+${tp.notes.length?'Observaciones de sesiones anteriores: '+tp.notes.slice(-4).join(' | '):''}
+Reglas:
+- ${first?'Es el primer turno de este tema: en "explain" explica en una o dos frases cómo se forma la estructura y qué significa; en "example" da una frase típica. feedback.given es false.':'Evalúa la última respuesta en "feedback" con given true. Correcta pero poco natural: correct true con una versión mejor en "better". Error en la estructura practicada: correct false. Usa "explain" solo si hace falta una regla breve.'}
+- Las respuestas vienen del reconocimiento de voz: ignora acentos, mayúsculas y puntuación que falten, y palabras mal reconocidas que suenan parecido. Escribe "better" de forma correcta.
+- Si el alumno dice que no sabe, pide ayuda, pide repetir, pide otra pregunta, pide hablar más despacio o responde en alemán: feedback.given es false; ayúdale en español (en "explain" una pista, en "example" el comienzo de una respuesta posible) y repite o cambia la pregunta según lo que pida.
+- ${last?'Se acabó el tiempo: "task" vacío; en "explain" una despedida muy breve y animadora.':'En "task" haz una pregunta corta y personal o una pequeña situación que se conteste con UNA frase usando la estructura. Alterna: preguntas sobre su vida, situaciones imaginarias, transformar una frase que tú dices. Más difícil tras un acierto, más fácil tras un error. No repitas preguntas.'}
+- "note": nota muy breve sobre un error recurrente del alumno, o vacío. Los campos que no uses van vacíos.`;
+}
+let client=null,noFallback=false;
+async function ask(system,messages){
+ if(!client)client=new Anthropic({apiKey:st.key,dangerouslyAllowBrowser:true,maxRetries:2,timeout:60000});
+ const params={model:st.model,max_tokens:4000,system,messages,output_config:{effort:'low',format:{type:'json_schema',schema:SCHEMA}}};
+ let res;
+ if(st.model!=='claude-haiku-5-5'&&!noFallback){
+  try{res=await client.beta.messages.create({...params,betas:['server-side-fallback-2026-07-01'],fallbacks:'default'})}
+  catch(e){if(e instanceof Anthropic.BadRequestError&&/fallback/i.test(e.message||'')){noFallback=true;res=await client.messages.create(params)}else throw e}
+ }else res=await client.messages.create(params);
+ if(res.stop_reason==='refusal')throw Object.assign(new Error('refusal'),{kind:'refusal'});
+ const t=res.content.find(b=>b.type==='text');if(!t)throw new Error('empty');
+ return JSON.parse(t.text);
+}
+function errText(e){
+ if(e instanceof Anthropic.AuthenticationError)return 'Der API-Schlüssel wurde abgelehnt. Prüfe ihn unter Einstellungen.';
+ if(e instanceof Anthropic.PermissionDeniedError)return 'Kein Zugriff mit diesem Schlüssel (Guthaben oder Berechtigung prüfen).';
+ if(e instanceof Anthropic.RateLimitError)return 'Gerade zu viele Anfragen. Warte kurz und versuch es nochmal.';
+ if(e instanceof Anthropic.BadRequestError)return 'Anfrage abgelehnt: '+(e.message||'').slice(0,160);
+ if(e instanceof Anthropic.APIConnectionError)return 'Keine Verbindung zu Claude. Internet prüfen.';
+ if(e instanceof Anthropic.APIError)return 'Claude-Fehler '+(e.status||'')+'. Versuch es nochmal.';
+ if(e?.kind==='refusal')return 'Claude wollte darauf nicht antworten. Versuch es nochmal.';
+ return 'Der Coach hat gerade nicht geantwortet.';
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+ const t=today(),sec=st.days[t]||0;
+ $('setup').hidden=!!st.key;
+ $('todayMin').textContent=fmt(Math.min(sec,LEN));
+ $('todayArc').setAttribute('stroke-dashoffset',540.35*(1-Math.min(sec/LEN,1)));
+ $('level').value=st.level;$('model').value=st.model;$('rate').value=st.rate;
+ $('mine').innerHTML=st.mine.length?st.mine.map(m=>{const on=st.sel.includes(m.id),lv=Math.min(5,Math.round(m.n?m.ok/m.n*5:0));
+  return `<div class="topic${on?' on':''}"><input type="checkbox" data-sel="${esc(m.id)}" id="c_${esc(m.id)}" ${on?'checked':''} aria-label="${esc(m.name)} üben">
+  <label for="c_${esc(m.id)}"><b>${esc(m.name)}</b>${m.desc?`<p>${esc(m.desc)}</p>`:''}${m.n?`<p>${m.n} Antworten, ${m.ok} richtig${m.notes.length?' · El coach recuerda: '+esc(m.notes[m.notes.length-1]):''}</p><div class="meter">${[0,1,2,3,4].map(i=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div>`:'<p>Noch nicht geübt</p>'}</label>
+  <button class="del" data-del="${esc(m.id)}" aria-label="${esc(m.name)} löschen">×</button></div>`}).join('')
+  :'<p class="note">Noch keine eigenen Themen. Schreib unten eins hinein.</p>';
+ const n=st.sel.filter(id=>st.mine.some(m=>m.id===id)).length;
+ $('startCoach').textContent=!st.key?'Erst API-Schlüssel eintragen':n?`¡Empezamos! 5 Minuten · ${n} ${n===1?'Thema':'Themen'}`:'Erst ein Thema anhaken';
+ const days=['So','Mo','Di','Mi','Do','Fr','Sa'];let h='';
+ for(let k=6;k>=0;k--){const d=t-k,s=st.days[d]||0,dow=days[new Date(d*864e5+12*36e5).getUTCDay()];
+  h+=`<span>${dow}<div class="${s>=LEN?'full':s>0?'part':''}">${s?Math.round(s/60):''}</div></span>`}
+ $('week').innerHTML=h;
+ let sk=0;for(let d=t-((st.days[t]||0)>=LEN?0:1);(st.days[d]||0)>=LEN;d--)sk++;
+ $('streak').textContent=sk+(sk===1?' Tag':' Tage')+' Serie';
+ $('known').textContent=st.mine.reduce((a,m)=>a+m.n,0)+' Antworten';
+}
+
+/* ---------- session ---------- */
+function startCoach(){
+ if(!st.key){$('keyIn').focus();return}
+ const tps=st.sel.map(id=>st.mine.find(m=>m.id===id)).filter(Boolean);
+ if(!tps.length){$('newName').focus();$('coachNote').textContent='Hake zuerst mindestens ein Thema an oder lege eins an.';return}
+ // a tap starts speech output, so Chrome allows the voice from here on
+ try{synth?.speak(Object.assign(new SpeechSynthesisUtterance(' '),{volume:0}))}catch(e){}
+ S2={left:LEN,n:0,right:0,paused:false,ended:false,done:false,phase:'thinking',heard:'',misses:0,
+  tps:shuf(tps),ti:0,tStart:LEN,hist:[],log:[],per:{},cur:null,carry:null};
+ S2.slot=LEN/Math.min(tps.length,3);
+ show('vSess');$('pause').textContent='Pausa';$('stage').style.opacity=1;$('score').textContent='¡Vamos!';
+ keepAwake(true);
+ clearInterval(tick);let last=Date.now();
+ tick=setInterval(()=>{const now=Date.now(),dt=(now-last)/1e3;last=now;const S=S2;if(!S||S.paused||S.ended||S.phase==='thinking')return;
+  S.left=Math.max(0,S.left-dt);const t=today();st.days[t]=(st.days[t]||0)+dt;
+  $('clock').textContent=fmt(Math.ceil(S.left));$('miniArc').setAttribute('stroke-dashoffset',144.5*(1-S.left/LEN));
+  if(S.left<=0){S.ended=true;save();$('qcount').textContent='Última respuesta'}},250);
+ coachTurn(null);
+}
+async function coachTurn(answer){
+ const S=S2;if(!S||S.done)return;
+ const tp=S.tps[S.ti%S.tps.length],first=answer===null,last=S.ended;
+ if(first)S.hist=[{role:'user',content:'Empezamos con este tema.'}];
+ else S.hist.push({role:'user',content:'Mi respuesta: '+answer});
+ S.phase='thinking';S.heard=answer||'';drawCoach();
+ let r;
+ try{
+  const msgs=S.hist.slice(-9);if(msgs[0].role!=='user')msgs.shift();
+  r=await ask(sys(tp,first,last),msgs);
+ }catch(e){
+  if(S2!==S||S.done)return;
+  if(!first)S.hist.pop();
+  S.phase='error';S.retryAns=answer;S.err=errText(e);drawCoach();return;
+ }
+ if(S2!==S||S.done)return;
+ r=r&&typeof r==='object'?r:{};
+ S.hist.push({role:'assistant',content:JSON.stringify(r)});
+ let fb=r.feedback&&r.feedback.given?r.feedback:null;
+ const p=S.per[tp.id]||(S.per[tp.id]={n:0,ok:0});
+ const lines=[];
+ if(S.carry){lines.push(...S.carry.lines);fb=fb||S.carry.fb;answer=answer??S.carry.answer;S.carry=null}
+ else if(fb&&answer!==null){
+  const ok=!!fb.correct;S.n++;p.n++;tp.n++;if(ok){S.right++;p.ok++;tp.ok++}
+  S.log.push({tp:tp.name,you:answer,better:String(fb.better||''),why:String(fb.why||''),ok});
+  $('score').textContent=S.right+' de '+S.n+' bien';
+  lines.push(ok?'¡Muy bien!':'Casi.');
+  if(fb.better&&norm(fb.better)!==norm(answer))lines.push(String(fb.better));
+  if(fb.why&&!ok)lines.push(String(fb.why));
+ }
+ if(r.note&&String(r.note).trim()){tp.notes.push(String(r.note).slice(0,160));tp.notes=tp.notes.slice(-6)}
+ save();
+ if(!first&&!last&&S.tps.length>1&&(S.tStart-S.left)>=S.slot){
+  S.carry={lines:[...lines,'Ahora, otro tema.'],fb,answer};S.ti++;S.tStart=S.left;return coachTurn(null)}
+ S.cur={tp,fb,answer,r};
+ lines.push(...[r.explain,r.example,r.task].filter(Boolean).map(String));
+ S.phase='speaking';drawCoach();
+ await speak(lines);
+ if(S2!==S||S.done||S.phase!=='speaking')return;
+ if(last||!r.task)return finish();
+ if(S.paused){S.phase='tap';S.tapMsg='Toca y habla.';return drawCoach()}
+ listen();
+}
+const MIC='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Escuchar otra vez">${SPK}</button>`;
+function drawCoach(){
+ const S=S2,g=$('stage'),tp=S.tps[S.ti%S.tps.length];
+ $('qcount').textContent=S.ended?'Última respuesta':tp.name+(S.tps.length>1?` · ${S.ti%S.tps.length+1}/${S.tps.length}`:'');
+ if(S.phase==='error'){g.innerHTML=`<div class="card"><p class="kind">Kurze Störung</p><p id="errMsg"></p><div class="row"><button class="go" id="retry">Nochmal versuchen</button></div></div>`;$('errMsg').textContent=S.err;return}
+ if(S.phase==='nosr'){g.innerHTML=`<div class="card"><p>Dieser Browser hat keine Spracherkennung. Öffne die App in Chrome auf Android.</p></div>`;return}
+ let h=`<div class="card"><span class="tag">${esc(tp.name)}</span>`;
+ if(S.phase==='thinking'){
+  g.innerHTML=h+`${S.heard?`<p class="heard">Tú: ${esc(S.heard)}</p>`:''}<div class="think"><span class="dots"><i></i><i></i><i></i></span>Pensando …</div></div>`;return}
+ const {fb,answer,r}=S.cur;
+ if(fb&&answer!=null){
+  const same=fb.better&&norm(fb.better)===norm(answer);
+  h+=`<div class="fb ${fb.correct?'ok':'bad'}"><div class="corr"><b>${fb.correct?'¡Muy bien!':'Casi:'}</b>
+   ${same?'':`<span>Tú: ${fb.correct?esc(answer):'<s>'+esc(answer)+'</s>'}</span>`}
+   ${fb.better?`<span class="better">${esc(fb.better)} ${sayBtn(fb.better)}</span>`:''}
+   ${fb.why?`<span>${esc(fb.why)}</span>`:''}</div></div>`}
+ if(r.explain||r.example)h+=`<div class="explain">${r.explain?esc(r.explain):''}${r.example?`<div class="ex">${esc(r.example)} ${sayBtn(r.example)}</div>`:''}</div>`;
+ if(r.task)h+=`<p class="task">${esc(r.task)} ${sayBtn(r.task)}</p>`;
+ const lab={speaking:'Hablando … toca para contestar ya',listening:'Te escucho …',tap:S.tapMsg||'Toca y habla'}[S.phase]||'';
+ h+=`<button class="mic ${S.phase==='listening'?'on':''} ${S.phase==='speaking'?'quiet':''}" id="mic">${MIC}<span>${esc(lab)}</span></button><p class="heard" id="heard">${S.phase==='listening'?esc(S.heard):''}</p>`;
+ g.innerHTML=h+'</div>';
+}
+function setPause(p){
+ const S=S2;if(!S||S.done)return;S.paused=p;$('pause').textContent=p?'Seguir':'Pausa';$('stage').style.opacity=p?.3:1;
+ if(p){stopSpeak();stopListen();if(S.phase==='listening'||S.phase==='speaking'){S.phase='tap';S.tapMsg='Toca y habla.';drawCoach()}}
+}
+function finish(){
+ clearInterval(tick);stopSpeak();stopListen();keepAwake(false);
+ save();const S=S2;S.done=true;
+ const n=S.n,pct=n?Math.round(S.right/n*100):0;
+ $('doneTitle').textContent=pct>=80?'¡Muy bien!':pct>=50?'¡Bien hecho!':'¡Sigue así!';
+ $('doneBig').innerHTML=`<div><b>${n}</b><span>respuestas</span></div><div><b>${S.right}</b><span>bien</span></div><div><b>${Object.keys(S.per).length}</b><span>temas</span></div>`;
+ $('doneList').innerHTML=S.log.length?S.log.map(l=>`<li><small>${esc(l.tp)}</small><span>${l.ok?'':'<s>'}${esc(l.you)}${l.ok?'':'</s>'}</span><b>${esc(l.better)} ${l.better?sayBtn(l.better):''}</b>${l.why?`<small>${esc(l.why)}</small>`:''}</li>`).join(''):'<li>Esta vez no hubo respuestas.</li>';
+ show('vDone');renderHome();
+}
+const home=()=>{clearInterval(tick);stopSpeak();stopListen();keepAwake(false);if(S2&&!S2.done)save();S2=null;show('vHome');renderHome()};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='mic'){const S=S2;if(!S||S.paused)return;if(S.phase==='speaking'||S.phase==='tap'){S.misses=0;listen()}return}
+ if(b.dataset.say!==undefined){if(S2?.phase!=='listening')speak(b.dataset.say);return}
+ if(b.id==='startCoach'||b.id==='again')return startCoach();
+ if(b.id==='home')return home();
+ if(b.id==='quit')return S2&&!S2.done&&S2.n>0?finish():home();
+ if(b.id==='pause')return setPause(!S2?.paused);
+ if(b.id==='retry')return coachTurn(S2.retryAns);
+ if(b.id==='testVoice')return speak('Hola. Si yo estuviera en tu lugar, practicaría cinco minutos cada día.');
+ if(b.id==='changeKey'){st.key='';client=null;save();renderHome();$('keyIn').focus();return}
+ if(b.dataset.del){const m=st.mine.find(x=>x.id===b.dataset.del);if(m&&b.dataset.armed){st.mine=st.mine.filter(x=>x!==m);st.sel=st.sel.filter(x=>x!==m.id);save();renderHome()}else{b.dataset.armed=1;b.textContent='Löschen?';b.style.fontSize='14px';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='×';b.style.fontSize=''}},3000)}return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='keyForm'){const k=$('keyIn').value.trim();if(!/^sk-ant-/.test(k)){$('keyMsg').textContent='Der Schlüssel beginnt mit sk-ant-.';return}
+  st.key=k;client=null;$('keyIn').value='';save();renderHome();return}
+ if(e.target.id==='addForm'){const n=$('newName').value.trim();if(!n)return $('newName').focus();
+  const t={id:uid(),name:n.slice(0,80),desc:$('newDesc').value.trim().slice(0,300),n:0,ok:0,notes:[]};st.mine.push(t);st.sel.push(t.id);
+  $('newName').value='';$('newDesc').value='';save();renderHome()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.sel){const id=t.dataset.sel;st.sel=t.checked?[...new Set([...st.sel,id])]:st.sel.filter(x=>x!==id);save();renderHome();return}
+ if(t.id==='level')st.level=t.value;
+ if(t.id==='model'){st.model=t.value;noFallback=false}
+ if(t.id==='voice')st.voice=t.value;
+ if(t.id==='rate')st.rate=+t.value;
+ save();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S2&&!S2.done&&!S2.paused)setPause(true);if(!document.hidden&&S2&&!S2.done)keepAwake(true)});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderHome();
+</script>
+</body>
+</html>
